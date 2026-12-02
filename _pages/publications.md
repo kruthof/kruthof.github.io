@@ -2,9 +2,10 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: Selected publications and working papers.
+description: Papers, preprints, and working papers.
 years: [2026, 2025, 2023]
 nav: true
+wide: true
 ---
 
 

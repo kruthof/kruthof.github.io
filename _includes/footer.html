@@ -1,25 +1,40 @@
-    {% if site.footer_fixed %}
-    <footer class="fixed-bottom">
-      <div class="container mt-0">
-        &copy; Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}. {{ site.footer_text }}
-        {%- if site.impressum_path -%}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-        {%- endif -%}
-        {%- if site.last_updated -%}
-        Last updated: {{ "now" | date: '%B %d, %Y' }}.
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="footer__brand">{{ site.first_name }} {{ site.last_name }}</p>
+      <p class="footer__about">Technical University of Munich</p>
+    </div>
+
+    <div>
+      <p class="footer__heading">Navigation</p>
+      <ul class="footer__list">
+        <li><a class="footer__link" href="{{ '/' | relative_url }}">About</a></li>
+        <li><a class="footer__link" href="{{ '/publications/' | relative_url }}">Publications</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer__heading">Elsewhere</p>
+      <ul class="footer__list">
+        {%- if site.linkedin_username %}
+        <li><a class="footer__link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a></li>
         {%- endif %}
-      </div>
-    </footer>
-    {%- else -%}
-    <footer class="sticky-bottom mt-5">
-      <div class="container">
-        &copy; Copyright {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}. {{ site.footer_text }}
-        {%- if site.impressum_path -%}
-        <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
-        {%- endif -%}
-        {%- if site.last_updated -%}
-        Last updated: {{ "now" | date: '%B %d, %Y' }}.
+        {%- if site.github_username %}
+        <li><a class="footer__link" href="https://github.com/{{ site.github_username }}">GitHub</a></li>
         {%- endif %}
-      </div>
-    </footer>
-    {%- endif %}
+        {%- if site.scholar_userid %}
+        <li><a class="footer__link" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a></li>
+        {%- endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">
+      &copy; {{ site.time | date: '%Y' }} {{ site.first_name }} {{ site.last_name }}.
+      {%- if site.impressum_path %}
+      <a href="{{ site.impressum_path | relative_url }}">Impressum</a>.
+      {%- endif %}
+    </div>
+  </div>
+</footer>

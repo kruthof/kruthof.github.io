@@ -1,0 +1,125 @@
+---
+layout: default
+title: Garvin Kruthof
+permalink: /
+description: Research on measuring how AI systems reason with evidence and on designing the interaction between experts and AI.
+---
+
+<div class="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Garvin Kruthof</p>
+      <h1 class="hero__heading">When should experts <em>rely</em> on AI advice?</h1>
+      <p class="hero__lead">I develop methods that measure how AI systems reason with evidence, and I study how those measurements should shape the interaction between experts and AI.</p>
+      <div class="hero__actions">
+        <a href="{{ '/publications/' | relative_url }}" class="button button--primary">Publications</a>
+      </div>
+    </div>
+    <figure class="hero__figure">
+      <img class="hero__photo" src="{{ '/assets/img/profile-portrait.webp' | relative_url }}" alt="Portrait of Garvin Kruthof" width="680" height="850" fetchpriority="high" decoding="async">
+      <figcaption class="hero__caption">
+        <span>Technical University of Munich</span>
+        <a class="text-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">LinkedIn</a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- The problem -->
+  <section class="section--ruled">
+    <p class="eyebrow">The problem</p>
+    <div class="focus">
+      <div class="focus__text">
+        <h2 class="section__heading">Accuracy alone does not tell you when to rely on a model.</h2>
+        <p>Language models are increasingly asked to do what experts do with evidence: assess the facts of a case, summarize a body of research, judge what causes what. Benchmarks report how often their answers are right.</p>
+        <p>That is not enough for the person who has to act on an answer. Knowing that a model is right in nine of ten cases does not tell a clinician whether it is right for this patient. When the reasoning behind an answer is transparent, an expert can follow it, question it, and check it against what they know. When it is not, they are left to trust the answer or to ignore it.</p>
+      </div>
+      <aside class="pull" data-reveal>
+        <span class="question__n">What accuracy leaves open</span>
+        <p class="pull__text">How the model arrived at its answer, and whether the evidence supports it.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Themes -->
+  <section class="section--ruled">
+    <p class="eyebrow">Research themes</p>
+    <div class="directions">
+      <article class="direction" data-reveal>
+        <h3 class="direction__title">Measuring how AI systems respond to evidence</h3>
+        <p class="direction__text">Statistical methods, benchmarks and diagnostic tools for model behavior that accuracy benchmarks miss, including constraint adherence, factual revision, and information leakage.</p>
+      </article>
+      <article class="direction" data-reveal style="--delay: 0.08s">
+        <h3 class="direction__title">Evidence synthesis</h3>
+        <p class="direction__text">How language models summarize a body of research, how they deal with findings that conflict, and which kinds of epistemic error arise along the way.</p>
+      </article>
+      <article class="direction" data-reveal style="--delay: 0.16s">
+        <h3 class="direction__title">Causal reasoning</h3>
+        <p class="direction__text">How well language models reason about cause and effect when the data are observational rather than experimental.</p>
+      </article>
+      <article class="direction" data-reveal style="--delay: 0.24s">
+        <h3 class="direction__title">From model signals to expert decisions</h3>
+        <p class="direction__text">Which model signals help experts decide, and when a system should advise, ask, or stay silent. The measures are decision quality and appropriate reliance.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Work in progress (from _data/current.yml) -->
+  <section class="section--ruled">
+    {% include current.html %}
+  </section>
+
+  <!-- Recent work (first entries of _bibliography/papers.bib) -->
+  <section>
+    <div class="work">
+      <div class="work__header">
+        <p class="eyebrow" style="margin-bottom: 0">Recent papers</p>
+        <a class="text-link" href="{{ '/publications/' | relative_url }}">All publications →</a>
+      </div>
+      {% bibliography -f papers --max 3 --template bib_recent %}
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section class="section--ruled">
+    <p class="eyebrow">Background</p>
+    <div class="background">
+      <div class="background__text">
+        <p>My doctoral research examines how machine learning can help us understand financial markets, and which properties of large language models have to be understood before their output can be relied on. Two examples are look-ahead bias, where a model draws on information that was not yet available at the time in question, and the knows-but-violates effect, where a model restates a constraint correctly while breaching it. Both show why a model's output cannot simply be taken at face value, and why I study how models arrive at their answers.</p>
+        <p>Before and alongside my doctoral work, I worked on applied AI and data science projects in academic and industry settings, and taught computational and data science at university. As co-founder of Scithetic, I built and scientifically evaluated synthetic customers: multi-agent systems of large language models that simulate how customers respond, for use in market research. Training in design thinking and human–computer interaction informs how I study the interaction between experts and AI.</p>
+      </div>
+      <ul class="cv" data-reveal>
+        <li>
+          <span class="cv__degree">PhD</span>
+          <div>
+            <p class="cv__title">Technical University of Munich</p>
+            <p class="cv__place">Machine learning and economics · in progress</p>
+          </div>
+        </li>
+        <li>
+          <span class="cv__degree">MSc</span>
+          <div>
+            <p class="cv__title">University College Dublin</p>
+            <p class="cv__place">Data Analytics</p>
+          </div>
+        </li>
+        <li>
+          <span class="cv__degree">MA</span>
+          <div>
+            <p class="cv__title">University of St. Gallen</p>
+            <p class="cv__place">Banking and Finance</p>
+          </div>
+        </li>
+        <li>
+          <span class="cv__degree">Training</span>
+          <div>
+            <p class="cv__title">Certificates</p>
+            <p class="cv__place">Human–Computer Interaction for AI Systems Design, Cambridge · Design Thinking, MIT · AI for Healthcare, Stanford</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</div>

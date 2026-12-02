@@ -1,0 +1,33 @@
+---
+---
+<!-- _layouts/bib_recent.html: compact entry for the home page list -->
+{%- assign external = false -%}
+{%- if entry.html -%}
+  {%- assign link = entry.html -%}
+  {%- assign external = true -%}
+{%- else -%}
+  {%- capture link -%}{{ '/publications/' | relative_url }}#{{ entry.key }}{%- endcapture -%}
+{%- endif -%}
+{%- if entry.journal -%}
+  {%- assign venue = entry.journal -%}
+{%- elsif entry.booktitle -%}
+  {%- assign venue = entry.booktitle -%}
+{%- elsif entry.eprint -%}
+  {%- capture venue -%}arXiv preprint arXiv:{{ entry.eprint }}{%- endcapture -%}
+{%- else -%}
+  {%- assign venue = "" -%}
+{%- endif -%}
+<article class="work-item">
+  <div class="work-item__meta">
+    <span>{{ entry.year }}</span>
+  </div>
+  <div>
+    <h3 class="work-item__title"><a href="{{ link }}">{{ entry.title }}<span class="work-item__arrow" aria-hidden="true">{% if external %}↗{% else %}→{% endif %}</span>{% if external %}<span class="sr-only"> (opens in new tab)</span>{% endif %}</a></h3>
+    <p class="work-item__sub">
+      {%- for author in entry.author_array -%}
+        {{ author.first }} {{ author.last }}{% unless forloop.last %}, {% endunless %}
+      {%- endfor -%}
+      {%- if venue != "" %} · {{ venue }}{% endif -%}
+    </p>
+  </div>
+</article>
