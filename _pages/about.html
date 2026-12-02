@@ -45,24 +45,28 @@ description: Research on measuring how AI systems reason with evidence and on de
   <!-- Themes -->
   <section class="section--ruled">
     <p class="eyebrow">Research themes</p>
-    <div class="directions">
-      <article class="direction" data-reveal>
-        <h3 class="direction__title">Measuring how AI systems respond to evidence</h3>
-        <p class="direction__text">Statistical methods, benchmarks and diagnostic tools for model behavior that accuracy benchmarks miss, including constraint adherence, factual revision, and information leakage.</p>
-      </article>
-      <article class="direction" data-reveal style="--delay: 0.08s">
-        <h3 class="direction__title">Evidence synthesis</h3>
-        <p class="direction__text">How language models summarize a body of research, how they deal with findings that conflict, and which kinds of epistemic error arise along the way.</p>
-      </article>
-      <article class="direction" data-reveal style="--delay: 0.16s">
-        <h3 class="direction__title">Causal reasoning</h3>
-        <p class="direction__text">How well language models reason about cause and effect when the data are observational rather than experimental.</p>
-      </article>
-      <article class="direction" data-reveal style="--delay: 0.24s">
-        <h3 class="direction__title">From model signals to expert decisions</h3>
-        <p class="direction__text">Which model signals help experts decide, and when a system should advise, ask, or stay silent. The measures are decision quality and appropriate reliance.</p>
-      </article>
-    </div>
+    <ul class="themes">
+      <li class="theme" data-reveal>
+        {% include plates/response.svg %}
+        <h3 class="theme__title">Measuring how AI systems respond to evidence</h3>
+        <p class="theme__text">Statistical methods, benchmarks and diagnostic tools for model behavior that accuracy benchmarks miss, including constraint adherence, factual revision, and information leakage.</p>
+      </li>
+      <li class="theme" data-reveal style="--delay: 0.08s">
+        {% include plates/synthesis.svg %}
+        <h3 class="theme__title">Evidence synthesis</h3>
+        <p class="theme__text">How language models summarize a body of research, how they deal with findings that conflict, and which kinds of epistemic error arise along the way.</p>
+      </li>
+      <li class="theme" data-reveal style="--delay: 0.16s">
+        {% include plates/causal.svg %}
+        <h3 class="theme__title">Causal reasoning</h3>
+        <p class="theme__text">How well language models reason about cause and effect when the data are observational rather than experimental.</p>
+      </li>
+      <li class="theme" data-reveal style="--delay: 0.24s">
+        {% include plates/signals.svg %}
+        <h3 class="theme__title">From model signals to expert decisions</h3>
+        <p class="theme__text">Which model signals help experts decide, and when a system should advise, ask, or stay silent. The measures are decision quality and appropriate reliance.</p>
+      </li>
+    </ul>
   </section>
 
   <!-- Work in progress (from _data/current.yml) -->

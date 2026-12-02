@@ -10,61 +10,60 @@
 {%- else -%}
   {%- assign venue = "" -%}
 {%- endif -%}
-<article id="{{ entry.key }}" class="pub{% if entry.selected %} pub--featured{% endif %}">
-  <div class="pub__main">
+<article id="{{ entry.key }}" class="pub{% if entry.selected %} pub--selected{% endif %}">
+  {%- if entry.selected or venue != "" %}
+  <p class="pub__kicker">
     {%- if entry.selected %}
-    <span class="pub__badge">Selected</span>
+    <span class="pub__flag">Selected</span>{% if venue != "" %}<span class="pub__sep" aria-hidden="true">&nbsp;·</span>{% endif %}
     {%- endif %}
-    <h3 class="pub__title">{{ entry.title }}</h3>
-    <p class="pub__authors">
-      {%- for author in entry.author_array -%}
-        {%- if author.last == site.scholar.last_name -%}
-          <span class="is-self">{{ author.first }} {{ author.last }}</span>
-        {%- else -%}
-          {{ author.first }} {{ author.last }}
-        {%- endif -%}
-        {%- unless forloop.last -%}, {% endunless -%}
-      {%- endfor -%}
-    </p>
-
-    <div class="pub__links">
-      {%- if entry.html %}
-        {%- if entry.html contains "arxiv.org" -%}{%- assign dest = "arXiv" -%}
-        {%- elsif entry.html contains "ssrn.com" -%}{%- assign dest = "SSRN" -%}
-        {%- else -%}{%- assign dest = "Journal" -%}{%- endif %}
-      <a class="pub__link" href="{{ entry.html }}">{{ dest }} ↗<span class="sr-only">: {{ entry.title }}</span></a>
-      {%- elsif entry.doi %}
-      <a class="pub__link" href="https://doi.org/{{ entry.doi }}">DOI ↗<span class="sr-only">: {{ entry.title }}</span></a>
-      {%- endif %}
-      {%- if entry.pdf %}
-      <a class="pub__link" href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}">PDF</a>
-      {%- endif %}
-      {%- if entry.code %}
-      <a class="pub__link" href="{{ entry.code }}">Code</a>
-      {%- endif %}
-      {%- if entry.abstract %}
-      <button type="button" class="pub__link" data-panel-toggle aria-expanded="false" aria-controls="{{ entry.key }}-abstract">Abstract<span class="sr-only">: {{ entry.title }}</span></button>
-      {%- endif %}
-      {%- if entry.bibtex_show %}
-      <button type="button" class="pub__link" data-panel-toggle aria-expanded="false" aria-controls="{{ entry.key }}-bibtex">BibTeX<span class="sr-only">: {{ entry.title }}</span></button>
-      {%- endif %}
-    </div>
-
-    {%- if entry.abstract %}
-    <div class="pub__panel" id="{{ entry.key }}-abstract" hidden>
-      <p>{{ entry.abstract }}</p>
-    </div>
-    {%- endif %}
-    {%- if entry.bibtex_show %}
-    <div class="pub__panel" id="{{ entry.key }}-bibtex" hidden>
-      {% highlight bibtex %}{{ entry.bibtex | hide_custom_bibtex }}{% endhighlight %}
-    </div>
-    {%- endif %}
-  </div>
-
-  <div class="pub__meta">
     {%- if venue != "" %}
     <span class="pub__venue">{{ venue }}</span>
     {%- endif %}
+  </p>
+  {%- endif %}
+  <h3 class="pub__title">{{ entry.title }}</h3>
+  <p class="pub__authors">
+    {%- for author in entry.author_array -%}
+      {%- if author.last == site.scholar.last_name -%}
+        <span class="is-self">{{ author.first }} {{ author.last }}</span>
+      {%- else -%}
+        {{ author.first }} {{ author.last }}
+      {%- endif -%}
+      {%- unless forloop.last -%}, {% endunless -%}
+    {%- endfor -%}
+  </p>
+
+  <div class="pub__actions">
+    {%- if entry.html %}
+      {%- if entry.html contains "arxiv.org" -%}{%- assign dest = "arXiv" -%}
+      {%- elsif entry.html contains "ssrn.com" -%}{%- assign dest = "SSRN" -%}
+      {%- else -%}{%- assign dest = "Journal" -%}{%- endif %}
+    <a class="pub__action" href="{{ entry.html }}">{{ dest }} ↗<span class="sr-only">: {{ entry.title }}</span></a>
+    {%- elsif entry.doi %}
+    <a class="pub__action" href="https://doi.org/{{ entry.doi }}">DOI ↗<span class="sr-only">: {{ entry.title }}</span></a>
+    {%- endif %}
+    {%- if entry.pdf %}
+    <a class="pub__action" href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}">PDF</a>
+    {%- endif %}
+    {%- if entry.code %}
+    <a class="pub__action" href="{{ entry.code }}">Code</a>
+    {%- endif %}
+    {%- if entry.abstract %}
+    <button type="button" class="pub__action" data-panel-toggle aria-expanded="false" aria-controls="{{ entry.key }}-abstract">Abstract<span class="sr-only">: {{ entry.title }}</span></button>
+    {%- endif %}
+    {%- if entry.bibtex_show %}
+    <button type="button" class="pub__action" data-panel-toggle aria-expanded="false" aria-controls="{{ entry.key }}-bibtex">BibTeX<span class="sr-only">: {{ entry.title }}</span></button>
+    {%- endif %}
   </div>
+
+  {%- if entry.abstract %}
+  <div class="pub__panel" id="{{ entry.key }}-abstract" hidden>
+    <p>{{ entry.abstract }}</p>
+  </div>
+  {%- endif %}
+  {%- if entry.bibtex_show %}
+  <div class="pub__panel" id="{{ entry.key }}-bibtex" hidden>
+    {% highlight bibtex %}{{ entry.bibtex | hide_custom_bibtex }}{% endhighlight %}
+  </div>
+  {%- endif %}
 </article>

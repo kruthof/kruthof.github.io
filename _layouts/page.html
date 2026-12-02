@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="post">
-  <header class="page-intro">
+  <header class="page-intro{% if page.intro %} page-intro--{{ page.intro }}{% endif %}">
     {%- if page.eyebrow %}
     <p class="eyebrow">{{ page.eyebrow }}</p>
     {%- endif %}
