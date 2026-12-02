@@ -1,0 +1,15 @@
+# Work in progress: a plain list of current projects, each with a title and a
+# one-line, high-level description. Shown on the home page (and on the research page, which is parked for now).
+# Once something is published, add it to papers.bib and remove it here.
+# Optional per item: `url` (links the title).
+items:
+  - title: Designing human–AI interaction
+    text: What the interaction between clinicians and AI needs beyond model performance, studied in obstetric anesthesia.
+  - title: Evidence sensitivity of language models
+    text: How a model's recommendation responds when the patient evidence changes.
+  - title: Evidence synthesis with language models
+    text: An interdisciplinary project on the kinds of epistemic error that arise when LLMs review scientific literature.
+  - title: Causal reasoning of language models
+    text: How well LLMs reason about causal relationships in electronic health record data.
+  - title: Clinical study design and analysis
+    text: Statistical planning and analysis for studies in obstetric anesthesia.

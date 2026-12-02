@@ -7,7 +7,7 @@ first_name: Garvin
 middle_name: 
 last_name: Kruthof
 email: you@example.com
-description: AI Technology & Sustainability! # the ">" symbol means to ignore newlines until "footer_text:"
+description: Research on measuring how AI systems reason with evidence and on designing the interaction between experts and AI. # the ">" symbol means to ignore newlines until "footer_text:"
 footer_text: >
 keywords: garvin kruthof, machine learning, finance, climate finance, remote sensing, reinforcement learning, deep learning, transfer learning, TUM, FHGR  # add your own keywords or leave empty
 
@@ -50,10 +50,10 @@ og_image: # The site-wide (default for all links) Open Graph preview image
 # Social integration
 # -----------------------------------------------------------------------------
 
-github_username: kruthof# your GitHub user name
+github_username: kruthof # your GitHub user name
 gitlab_username: # your GitLab user name
 twitter_username: # your Twitter handle
-linkedin_username: garvin-kruthof-19586641# your LinkedIn user name
+linkedin_username: garvin-kruthof-19586641 # your LinkedIn user name
 scholar_userid: # your Google Scholar ID
 orcid_id: # your ORCID ID
 medium_username: # your Medium username
@@ -126,6 +126,11 @@ kramdown:
 include: ['_pages']
 exclude:
   - bin
+  - "*.mp4"
+  - podcast
+  - .idea
+  - README.md
+  - CONTRIBUTING.md
   - Gemfile
   - Gemfile.lock
   - vendor

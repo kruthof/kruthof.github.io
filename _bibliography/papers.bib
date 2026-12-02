@@ -15,15 +15,17 @@
 }
 
 
-@article{kruthof2026driftbench,
+@inproceedings{kruthof2026driftbench,
   abbr={NeurIPS},
   bibtex_show={true},
-  title={Models Recall What They Violate: Constraint Adherence in Multi-Turn LLM Ideation},
+  title={Constraint Adherence Under Iterative Pressure in Multi-Turn LLM Ideation},
   author={Kruthof, Garvin},
-  journal={NeurIPS, forthcoming},
+  booktitle={NeurIPS 2026 (Evaluations and Datasets Track), forthcoming},
   year={2026},
+  doi={10.48550/arXiv.2604.28031},
   html={https://arxiv.org/abs/2604.28031},
-  abstract={We introduce DriftBench, a benchmark examining whether language models maintain fidelity to original objectives during iterative refinement. Across 2,146 benchmark evaluations of seven models from five providers, iterative pressure increases structural complexity while reducing constraint adherence. We identify a significant "knows-but-violates" effect: models accurately restate constraints they simultaneously breach, with violation rates ranging from 8% to 99% depending on the model. Structured checkpointing partially mitigates this issue but does not fully resolve it. Human validation confirms that automated evaluation systems underestimate constraint violations. We release all benchmark materials, including briefs, prompts, rubrics, and transcripts.}
+  selected={true},
+  abstract={When researchers refine ideas with large language models over several turns, do the models preserve the original brief's constraints? We introduce DriftBench, a benchmark for constraint adherence in multi-turn LLM-assisted scientific ideation. It pairs 38 research briefs from 24 scientific domains, each with hard constraints and banned moves, with four interaction conditions and seven models from five providers (two open-weight), scored on 2,116 runs. Iterative pressure to improve a proposal raises structural complexity in every model and lowers adherence to the brief's hard constraints. A restatement probe shows that the constraints stay legible and reproducible on demand while the proposal departs from them. The knows-but-violates (KBV) rate, the share of pressure runs scored non-compliant on a hard constraint despite a correct restatement, exceeds 50% for most models. A crossed-judge design measures the judge offset. GPT-5.4 scores adherence 0.535 points lower than Opus 4.6 on the same runs. The design finds no judge-by-condition interaction on adherence, so the pressure effect on adherence is judge-stable while KBV levels and the bottom of the model ranking are not. Re-eliciting the brief at checkpoints lowers KBV for some models but not others, and complexity inflation persists. Blind human raters find more constraint violations than the LLM judge, so reported adherence is conservative. We release all briefs, prompts, rubrics, transcripts, and scores.}
 }
 
 @article{kruthof2026ambiguity,
@@ -31,9 +33,13 @@
   bibtex_show={true},
   title={When Ambiguity Strikes: Climate-Transition Ambiguity and Green-Brown Return Spreads},
   author={Kruthof, Garvin},
-  journal={Journal of Banking and Finance, forthcoming},
+  journal={Journal of Banking \& Finance},
+  volume={192},
+  pages={107828},
   year={2026},
   publisher={Elsevier},
+  doi={10.1016/j.jbankfin.2026.107828},
+  html={https://doi.org/10.1016/j.jbankfin.2026.107828},
   selected={true}
 }
 
@@ -49,8 +55,7 @@
   publisher={Elsevier},
   doi={10.1016/j.frl.2025.106866},
   html={https://www.sciencedirect.com/science/article/pii/S154461232500131X},
-  abstract={We evaluate the Soft Actor-Critic (SAC) algorithm across seven equity datasets spanning over 300 years of out-of-sample data. While SAC shows market-timing potential, it does not systematically outperform a 1/N benchmark in a frictionless setting, and its high turnover leads to negative net returns under modest transaction costs. The results highlight the practical challenges of high-frequency DRL strategies and motivate cost-aware DRL methods and robust validation protocols.},
-  selected={true}
+  abstract={We evaluate the Soft Actor-Critic (SAC) algorithm across seven equity datasets spanning over 300 years of out-of-sample data. While SAC shows market-timing potential, it does not systematically outperform a 1/N benchmark in a frictionless setting, and its high turnover leads to negative net returns under modest transaction costs. The results highlight the practical challenges of high-frequency DRL strategies and motivate cost-aware DRL methods and robust validation protocols.}
 }
 
 @article{breitung2025macro,
