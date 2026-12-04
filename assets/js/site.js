@@ -56,6 +56,17 @@
     revealEls.forEach(function (el) { observer.observe(el); });
   }
 
+  // Theme drawings: the moving signals rest while a drawing is out of view.
+  var plates = document.querySelectorAll('.plate');
+  if (plates.length && 'IntersectionObserver' in window) {
+    var plateObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-resting', !entry.isIntersecting);
+      });
+    });
+    plates.forEach(function (el) { plateObserver.observe(el); });
+  }
+
   // Abstract / BibTeX panels on the publications page.
   document.querySelectorAll('[data-panel-toggle]').forEach(function (button) {
     button.addEventListener('click', function () {

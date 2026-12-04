@@ -1,4 +1,4 @@
-<svg class="plate" viewBox="0 20 240 176" role="img" aria-label="Dot plot of model signals along a scale. Two thresholds cut the scale into three zones, labelled advise, ask and stay silent.">
+<svg class="plate" style="--cycle:8s" viewBox="0 20 240 176" role="img" aria-label="Dot plot of model signals along a scale. Two thresholds cut the scale into three zones, labelled advise, ask and stay silent.">
   <path d="M12 172H228"/>
   <g class="plate__dots">
     <circle cx="22" cy="161" r="4.5"/>
@@ -72,6 +72,12 @@
     <circle cx="206" cy="137" r="2"/>
     <circle cx="218" cy="161" r="2"/>
   </g>
+  <clipPath id="plate-zone-advise"><rect x="0" y="20" width="104" height="176"/></clipPath>
+  <clipPath id="plate-zone-ask"><rect x="104" y="20" width="44" height="176"/></clipPath>
+  <clipPath id="plate-zone-silent"><rect x="148" y="20" width="92" height="176"/></clipPath>
+  <g clip-path="url(#plate-zone-advise)"><circle class="plate__bead plate__bead--long plate__bead--steady" r="4.5" style="offset-path:path('M22 58H218')"/></g>
+  <g clip-path="url(#plate-zone-ask)"><circle class="plate__bead plate__bead--long plate__bead--steady plate__bead--ring" r="3.75" style="offset-path:path('M22 58H218')"/></g>
+  <g clip-path="url(#plate-zone-silent)"><circle class="plate__bead plate__bead--long plate__bead--steady plate__bead--quiet" r="2" style="offset-path:path('M22 58H218')"/></g>
   <path class="plate__key" d="M104 28V177M148 28V177"/>
   <text class="plate__note plate__note--mid" x="58" y="42">advise</text>
   <text class="plate__note plate__note--mid" x="126" y="42">ask</text>

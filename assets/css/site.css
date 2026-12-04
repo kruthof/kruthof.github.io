@@ -1616,6 +1616,119 @@ main {
   text-anchor: middle;
 }
 
+/* A small signal moves through each drawing, slowly, with a rest between
+   rounds. Each signal carries its route as offset-path in the SVG, and its
+   start within the round as --at; the length of a round is --cycle on the
+   drawing. The signals exist only while they move: with reduced motion, in
+   print and where motion paths are unsupported, the drawings stay as drawn. */
+.plate__bead {
+  fill: var(--fg);
+  stroke: none;
+  opacity: 0;
+}
+
+.plate__bead--key {
+  fill: var(--accent);
+}
+
+.plate__bead--ring {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+
+.plate__bead--quiet {
+  fill: var(--faint);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: path("M0 0H1")) {
+    .plate__bead {
+      offset-rotate: 0deg;
+      animation: plate-travel var(--cycle, 6s) cubic-bezier(0.45, 0, 0.55, 1) calc(var(--lag, 0s) + var(--at, 0s)) infinite;
+    }
+
+    .plate__bead--long {
+      animation-name: plate-travel-long;
+    }
+
+    .plate__bead--steady {
+      animation-timing-function: linear;
+    }
+  }
+
+  .plate__pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: plate-pulse var(--cycle, 6s) ease-in-out calc(var(--lag, 0s) + var(--at, 0s)) infinite;
+  }
+
+  /* Measurement dots are small, so they swell a little more. */
+  .plate__dots .plate__pulse {
+    --swell: 1.3;
+  }
+
+  /* Side by side, the right-hand drawing starts a moment after the left. */
+  .theme:nth-child(even) .plate {
+    --lag: 0.9s;
+  }
+
+  /* site.js marks drawings that are out of view. */
+  .plate.is-resting * {
+    animation-play-state: paused;
+  }
+}
+
+/* On the move for the first 30% of a round. */
+@keyframes plate-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  5%,
+  25% {
+    opacity: 1;
+  }
+
+  30%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* On the move for the first half of a round. */
+@keyframes plate-travel-long {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  5%,
+  45% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes plate-pulse {
+  0%,
+  14%,
+  100% {
+    transform: none;
+  }
+
+  6% {
+    transform: scale(var(--swell, 1.14));
+  }
+}
+
 .prose .callout {
   margin-block: 2rem;
 }

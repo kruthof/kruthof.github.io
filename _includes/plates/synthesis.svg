@@ -1,7 +1,12 @@
-<svg class="plate" viewBox="0 20 240 176" role="img" aria-label="Forest plot. Five study estimates with interval bars fall on both sides of a vertical reference line. A pooled diamond beneath them straddles the line.">
+<svg class="plate" style="--cycle:6s" viewBox="0 20 240 176" role="img" aria-label="Forest plot. Five study estimates with interval bars fall on both sides of a vertical reference line. A pooled diamond beneath them straddles the line.">
   <path class="plate__guide" d="M120 28V172"/>
   <path d="M12 172H228M48 172V177M84 172V177M120 172V177M156 172V177M192 172V177"/>
   <path d="M140 42H206M44 64H108M98 86H190M30 108H96M130 130H186"/>
+  <circle class="plate__bead" r="2.25" style="offset-path:path('M172 42L126 153')"/>
+  <circle class="plate__bead" r="2.25" style="--at:.45s;offset-path:path('M76 64L126 153')"/>
+  <circle class="plate__bead" r="2.25" style="--at:.9s;offset-path:path('M144 86L126 153')"/>
+  <circle class="plate__bead" r="2.25" style="--at:1.35s;offset-path:path('M62 108L126 153')"/>
+  <circle class="plate__bead" r="2.25" style="--at:1.8s;offset-path:path('M158 130L126 153')"/>
   <g class="plate__dots">
     <rect x="168" y="38" width="8" height="8"/>
     <rect x="71" y="59" width="10" height="10"/>
@@ -9,5 +14,5 @@
     <rect x="58" y="104" width="8" height="8"/>
     <rect x="152.5" y="124.5" width="11" height="11"/>
   </g>
-  <path class="plate__key plate__key--solid" d="M102 153L126 146L150 153L126 160Z"/>
+  <path class="plate__key plate__key--solid plate__pulse" style="--at:3.4s" d="M102 153L126 146L150 153L126 160Z"/>
 </svg>

@@ -1,22 +1,23 @@
-<svg class="plate" viewBox="0 20 240 176" role="img" aria-label="An evidence trace steps up once. Below it, measurements of model behavior hold level before the step and then move to a new level. A dashed line marks no change.">
+<svg class="plate" style="--cycle:7s" viewBox="0 20 240 176" role="img" aria-label="An evidence trace steps up once. Below it, measurements of model behavior hold level before the step and then move to a new level. A dashed line marks no change.">
   <path class="plate__guide plate__guide--dashed" d="M108 28V172"/>
   <path class="plate__guide plate__guide--dashed" d="M97 146H228"/>
   <path d="M12 172H228M108 172V177"/>
   <path d="M12 58H108V36H228"/>
   <path d="M31 146.5L53 145.5L75 146.5L97 145.5"/>
   <path class="plate__key" d="M97 145.5L119 124.8L141 111.9L163 104L185 99.3L207 96.4"/>
+  <circle class="plate__bead plate__bead--long plate__bead--steady" r="3" style="offset-path:path('M12 58H108V36H228')"/>
   <g class="plate__dots plate__dots--open">
-    <circle cx="31" cy="146.5" r="3.5"/>
-    <circle cx="53" cy="145.5" r="3.5"/>
-    <circle cx="75" cy="146.5" r="3.5"/>
-    <circle cx="97" cy="145.5" r="3.5"/>
+    <circle class="plate__pulse" style="--at:-.12s" cx="31" cy="146.5" r="3.5"/>
+    <circle class="plate__pulse" style="--at:.2s" cx="53" cy="145.5" r="3.5"/>
+    <circle class="plate__pulse" style="--at:.53s" cx="75" cy="146.5" r="3.5"/>
+    <circle class="plate__pulse" style="--at:.85s" cx="97" cy="145.5" r="3.5"/>
   </g>
   <g class="plate__dots plate__dots--key">
-    <circle cx="119" cy="124.8" r="4"/>
-    <circle cx="141" cy="111.9" r="4"/>
-    <circle cx="163" cy="104" r="4"/>
-    <circle cx="185" cy="99.3" r="4"/>
-    <circle cx="207" cy="96.4" r="4"/>
+    <circle class="plate__pulse" style="--at:1.5s" cx="119" cy="124.8" r="4"/>
+    <circle class="plate__pulse" style="--at:1.82s" cx="141" cy="111.9" r="4"/>
+    <circle class="plate__pulse" style="--at:2.14s" cx="163" cy="104" r="4"/>
+    <circle class="plate__pulse" style="--at:2.47s" cx="185" cy="99.3" r="4"/>
+    <circle class="plate__pulse" style="--at:2.79s" cx="207" cy="96.4" r="4"/>
   </g>
   <text class="plate__note" x="12" y="46">evidence</text>
   <text class="plate__note" x="12" y="130">model behavior</text>

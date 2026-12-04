@@ -1,8 +1,11 @@
-<svg class="plate" viewBox="0 20 240 176" role="img" aria-label="Causal graph. Z points to both X and Y. A solid arrow runs from X to Y, and a dashed curve between X and Y marks their association.">
+<svg class="plate" style="--cycle:5s" viewBox="0 20 240 176" role="img" aria-label="Causal graph. Z points to both X and Y. A solid arrow runs from X to Y, and a dashed curve between X and Y marks their association.">
   <path class="plate__guide plate__guide--dashed" d="M58.1 152.9Q120 192 181.9 152.9"/>
   <path d="M107.1 61.3L58.2 119.2M65.4 115.8L58.2 119.2L60.3 111.5"/>
   <path d="M132.9 61.3L181.8 119.2M174.6 115.8L181.8 119.2L179.7 111.5"/>
   <path class="plate__key" d="M66 136H174M166.8 132.6L174 136L166.8 139.4"/>
+  <circle class="plate__bead" r="3" style="offset-path:path('M107.1 61.3L58.2 119.2')"/>
+  <circle class="plate__bead" r="3" style="offset-path:path('M132.9 61.3L181.8 119.2')"/>
+  <circle class="plate__bead plate__bead--key" r="3" style="--at:1.25s;offset-path:path('M66 136H174')"/>
   <circle cx="120" cy="46" r="18"/>
   <circle cx="44" cy="136" r="18"/>
   <circle cx="196" cy="136" r="18"/>
