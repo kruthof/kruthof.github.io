@@ -67,14 +67,20 @@
     plates.forEach(function (el) { plateObserver.observe(el); });
   }
 
-  // Abstract / BibTeX panels on the publications page.
-  document.querySelectorAll('[data-panel-toggle]').forEach(function (button) {
-    button.addEventListener('click', function () {
+  // Abstract / BibTeX panels on the publications page. They fold open and
+  // shut (styles under .js-panels); without this script they stay [hidden].
+  var panelButtons = document.querySelectorAll('[data-panel-toggle]');
+  if (panelButtons.length) {
+    root.classList.add('js-panels');
+    panelButtons.forEach(function (button) {
       var panel = document.getElementById(button.getAttribute('aria-controls'));
       if (!panel) return;
-      var open = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!open));
-      panel.hidden = open;
+      panel.hidden = false;
+      button.addEventListener('click', function () {
+        var open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        panel.classList.toggle('is-open', open);
+      });
     });
-  });
+  }
 })();

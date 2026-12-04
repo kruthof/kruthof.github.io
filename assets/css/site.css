@@ -218,17 +218,93 @@ main {
   color: color-mix(in srgb, var(--accent) 85%, var(--fg));
 }
 
+/* Text link. Its pale underline is drawn, not a text decoration, so that a
+   signal can run along it: when the link is pointed at or focused, one small
+   dot travels to the end of the line and the line turns full accent behind
+   it. On leaving, the line fades back. */
 .text-link {
+  position: relative;
+  display: inline-block;
   color: var(--accent);
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--accent-line);
-  transition: text-decoration-color 150ms ease;
+  text-decoration: none;
+  background: linear-gradient(var(--accent-line), var(--accent-line)) left bottom 0.125em / 100% 1px no-repeat;
 }
 
-.text-link:hover {
-  text-decoration-color: var(--accent);
+.text-link::before,
+.text-link::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.text-link::before {
+  left: 0;
+  right: 0;
+  bottom: 0.125em;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity 150ms ease, transform 0s linear 150ms;
+}
+
+.text-link::after {
+  left: -2.5px;
+  bottom: calc(0.125em - 2px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.text-link:focus-visible::before {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 1.1s cubic-bezier(0.45, 0, 0.55, 1), opacity 0s;
+}
+
+@media (hover: hover) {
+  .text-link:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+    transition: transform 1.1s cubic-bezier(0.45, 0, 0.55, 1), opacity 0s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-link:focus-visible::after {
+    animation: link-signal 1.1s cubic-bezier(0.45, 0, 0.55, 1) both;
+  }
+
+  @media (hover: hover) {
+    .text-link:hover::after {
+      animation: link-signal 1.1s cubic-bezier(0.45, 0, 0.55, 1) both;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-link::before {
+    transition: none !important;
+  }
+}
+
+@keyframes link-signal {
+  0% {
+    left: -2.5px;
+    opacity: 0;
+  }
+
+  12%,
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    left: calc(100% - 2.5px);
+    opacity: 0;
+  }
 }
 
 .button {
@@ -351,8 +427,39 @@ main {
 }
 
 .header__link.is-active::after {
+  display: none;
+}
+
+/* The underline of the current page is a real element (see header.html), so
+   that it can travel from one link to the other when the page changes. */
+.header__marker {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
   background: var(--accent);
-  transform: scaleX(1);
+  view-transition-name: nav-marker;
+}
+
+/* Going from one page of the site to another: the page itself changes at
+   once, as it always did; only the marker slides and stretches to its new
+   link. Browsers without cross-document view transitions skip all of this. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    display: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  ::view-transition-group(nav-marker) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
 }
 
 .icon-button {
@@ -1359,7 +1466,6 @@ main {
 }
 
 .pub__panel {
-  margin-top: 1.125rem;
   font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--body);
@@ -1369,8 +1475,44 @@ main {
   display: none;
 }
 
-.pub__panel > p {
+.pub__panel-inner > p {
   max-width: 42rem;
+}
+
+/* With JavaScript (site.js sets .js-panels and lifts [hidden]) a panel folds
+   open and shut instead of appearing at once: a one-row grid that goes from
+   no height to its content's height, with the text fading in. The accent
+   line of a selected paper follows, because it spans the article. */
+.js-panels .pub__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js-panels .pub__panel.is-open {
+  grid-template-rows: 1fr;
+  transition-duration: 360ms;
+}
+
+.js-panels .pub__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 260ms;
+}
+
+.js-panels .pub__panel.is-open .pub__panel-inner {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms ease 60ms, visibility 0s linear 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-panels .pub__panel,
+  .js-panels .pub__panel-inner {
+    transition: none !important;
+  }
 }
 
 .pub__panel pre {
@@ -1390,6 +1532,11 @@ main {
 .pub__panel .highlight {
   margin: 0;
   background: none;
+}
+
+/* The space above a panel sits inside it, so a closed panel has no height. */
+.pub__panel-inner > :first-child {
+  margin-top: 1.125rem;
 }
 
 /* --- Revisions ---------------------------------------------------------- */
@@ -1641,6 +1788,69 @@ main {
   fill: var(--faint);
 }
 
+/* The small drawing under the pull quote (plates/route.svg): a question, its
+   answer, and two routes between them. One route passes through a document,
+   the other goes around it. A signal takes one, then the other, and the
+   answer responds the same way both times. */
+.plate--note {
+  max-width: 13rem;
+  margin: 1.5rem 0 0;
+}
+
+.plate__guide--dotted {
+  stroke-width: 1.5;
+  stroke-dasharray: 1 5;
+}
+
+.plate__sheet {
+  fill: var(--bg);
+  stroke: var(--accent);
+}
+
+.plate__sheet-lines {
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+
+.plate__open {
+  fill: var(--bg);
+}
+
+.plate__solid {
+  fill: var(--fg);
+  stroke: none;
+}
+
+/* Two small drawings side by side in the Background text, one for each
+   example it names. plates/lookahead.svg: information reaching the time in
+   question from before it, and, in the accent colour, from after it.
+   plates/constraint.svg: a proposal that grows turn by turn past the
+   constraint, while the constraint is restated correctly at every turn. */
+.plate-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  margin-block: 0.375rem 0.125rem;
+}
+
+.plate--small {
+  flex: none;
+  width: 11rem;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* The marks of one turn: the check below its bar and, where the bar breaks
+   the constraint, the x above it. They share one group so that they turn
+   bold together (plate-blink). */
+.plate__turn {
+  stroke-width: 1.6;
+}
+
+.plate__cross {
+  stroke: var(--accent);
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (offset-path: path("M0 0H1")) {
     .plate__bead {
@@ -1655,12 +1865,24 @@ main {
     .plate__bead--steady {
       animation-timing-function: linear;
     }
+
+    .plate__bead--route {
+      animation-name: plate-route;
+    }
+
+    .plate__bead--hop {
+      animation-name: plate-hop;
+    }
   }
 
   .plate__pulse {
     transform-box: fill-box;
     transform-origin: center;
     animation: plate-pulse var(--cycle, 6s) ease-in-out calc(var(--lag, 0s) + var(--at, 0s)) infinite;
+  }
+
+  .plate__turn {
+    animation: plate-blink var(--cycle, 15s) ease-in-out calc(var(--lag, 0s) + var(--at, 0s)) infinite;
   }
 
   /* Measurement dots are small, so they swell a little more. */
@@ -1714,6 +1936,59 @@ main {
   100% {
     offset-distance: 100%;
     opacity: 0;
+  }
+}
+
+/* On the move for the first 22% of a round, and in view from the start: the
+   signal leaves from under one mark and ends under another. */
+@keyframes plate-route {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  22%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* On the move for the first 13% of a round. */
+@keyframes plate-hop {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  1.5%,
+  11.5% {
+    opacity: 1;
+  }
+
+  13%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Bold for a moment, with a short hold so that two marks far apart can be
+   seen bold at the same time. */
+@keyframes plate-blink {
+  0%,
+  7.4%,
+  100% {
+    stroke-width: 1.6px;
+  }
+
+  1.7%,
+  4.7% {
+    stroke-width: 2.8px;
   }
 }
 

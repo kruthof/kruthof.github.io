@@ -7,7 +7,7 @@
       <nav class="header__nav" aria-label="Main">
         {%- for item in nav_items -%}
         {%- assign parts = item | split: "|" %}
-        <a href="{{ parts[1] | relative_url }}" class="header__link{% if page.url == parts[1] %} is-active{% endif %}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+        <a href="{{ parts[1] | relative_url }}" class="header__link{% if page.url == parts[1] %} is-active{% endif %}"{% if page.url == parts[1] %} aria-current="page"{% endif %}>{{ parts[0] }}{% if page.url == parts[1] %}<span class="header__marker" aria-hidden="true"></span>{% endif %}</a>
         {%- endfor %}
       </nav>
 

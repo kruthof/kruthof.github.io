@@ -58,12 +58,16 @@
 
   {%- if entry.abstract %}
   <div class="pub__panel" id="{{ entry.key }}-abstract" hidden>
-    <p>{{ entry.abstract }}</p>
+    <div class="pub__panel-inner">
+      <p>{{ entry.abstract }}</p>
+    </div>
   </div>
   {%- endif %}
   {%- if entry.bibtex_show %}
   <div class="pub__panel" id="{{ entry.key }}-bibtex" hidden>
-    {% highlight bibtex %}{{ entry.bibtex | hide_custom_bibtex }}{% endhighlight %}
+    <div class="pub__panel-inner">
+      {% highlight bibtex %}{{ entry.bibtex | hide_custom_bibtex }}{% endhighlight %}
+    </div>
   </div>
   {%- endif %}
 </article>

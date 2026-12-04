@@ -1,0 +1,19 @@
+<svg class="plate plate--small" style="--cycle:15s" viewBox="0 4 176 74" role="img" aria-label="A timeline with a dashed line at the time in question. Filled marks lie before it and open marks after it. One arrow carries information from an earlier mark to that time. A second arrow, in the accent colour, carries information back from a later mark.">
+  <path class="plate__guide plate__guide--dashed" d="M88 10V50"/>
+  <path d="M4 50H172M88 50V55"/>
+  <path d="M44 42.5C44 16 80 16 80 45M76.6 37.8L80 45L83.4 37.8"/>
+  <path class="plate__key" d="M132 42.5C132 16 96 16 96 45M92.6 37.8L96 45L99.4 37.8"/>
+  <circle class="plate__bead plate__bead--hop" r="3" style="--at:1s;offset-path:path('M44 42.5C44 16 80 16 80 45')"/>
+  <circle class="plate__bead plate__bead--key plate__bead--hop" r="3" style="--at:3.4s;offset-path:path('M132 42.5C132 16 96 16 96 45')"/>
+  <g class="plate__dots">
+    <circle cx="22" cy="50" r="3.5"/>
+    <circle cx="44" cy="50" r="3.5"/>
+    <circle cx="66" cy="50" r="3.5"/>
+  </g>
+  <g class="plate__dots plate__dots--open">
+    <circle cx="110" cy="50" r="3.5"/>
+    <circle cx="132" cy="50" r="3.5"/>
+    <circle cx="154" cy="50" r="3.5"/>
+  </g>
+  <text class="plate__note plate__note--mid" x="88" y="72">time in question</text>
+</svg>

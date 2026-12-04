@@ -1,0 +1,17 @@
+<svg class="plate plate--small" style="--cycle:15s" viewBox="0 4 176 74" role="img" aria-label="Five bars, one per turn, each taller than the last. A dashed line marks the constraint. The last two bars rise above it, in the accent colour, and carry an x on top. Under every bar is a check mark: the constraint was restated correctly at each turn.">
+  <path class="plate__guide plate__guide--dashed" d="M4 32H172"/>
+  <rect class="plate__open" x="65" y="50" width="10" height="8"/>
+  <rect class="plate__open" x="89" y="45" width="10" height="13"/>
+  <rect class="plate__open" x="113" y="39" width="10" height="19"/>
+  <path class="plate__open" d="M137 32V58H147V32"/>
+  <path class="plate__key plate__open" d="M137 32V27H147V32"/>
+  <path class="plate__open" d="M161 32V58H171V32"/>
+  <path class="plate__key plate__open" d="M161 32V15H171V32"/>
+  <g class="plate__turn" style="--at:6.5s"><path d="M66 67l3 3l5.5 -6.5"/></g>
+  <g class="plate__turn" style="--at:7.5s"><path d="M90 67l3 3l5.5 -6.5"/></g>
+  <g class="plate__turn" style="--at:8.5s"><path d="M114 67l3 3l5.5 -6.5"/></g>
+  <g class="plate__turn" style="--at:9.5s"><path class="plate__cross" d="M139 17.5l6 6M145 17.5l-6 6"/><path d="M138 67l3 3l5.5 -6.5"/></g>
+  <g class="plate__turn" style="--at:10.5s"><path class="plate__cross" d="M163 5.5l6 6M169 5.5l-6 6"/><path d="M162 67l3 3l5.5 -6.5"/></g>
+  <text class="plate__note" x="4" y="24">constraint</text>
+  <text class="plate__note" x="4" y="71">restated</text>
+</svg>
