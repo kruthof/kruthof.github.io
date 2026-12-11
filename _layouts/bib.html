@@ -10,6 +10,13 @@
 {%- else -%}
   {%- assign venue = "" -%}
 {%- endif -%}
+{%- if entry.note -%}
+  {%- if venue != "" -%}
+    {%- capture venue -%}{{ venue }} · {{ entry.note }}{%- endcapture -%}
+  {%- else -%}
+    {%- assign venue = entry.note -%}
+  {%- endif -%}
+{%- endif -%}
 <article id="{{ entry.key }}" class="pub{% if entry.selected %} pub--selected{% endif %}">
   {%- if entry.selected or venue != "" %}
   <p class="pub__kicker">
@@ -24,7 +31,7 @@
   <h3 class="pub__title">{{ entry.title }}</h3>
   <p class="pub__authors">
     {%- for author in entry.author_array -%}
-      {%- if author.last == site.scholar.last_name -%}
+      {%- if author.last == site.scholar.last_name and site.scholar.first_name contains author.first -%}
         <span class="is-self">{{ author.first }} {{ author.last }}</span>
       {%- else -%}
         {{ author.first }} {{ author.last }}
